@@ -1,0 +1,15 @@
+$ ./../work/.venv/bin/python work/yolov5/val.py --weights work/runs/train/lab_v5m_scratch/weights/best.pt --data work/cfg_mask/data_lab.yaml --task test --img 640 --workers 4 --save-txt --save-conf --
+val: data=work/cfg_mask/data_lab.yaml, weights=['work/runs/train/lab_v5m_scratch/weights/best.pt'], batch_size=32, imgsz=640, conf_thres=0.001, iou_thres=0.6, task=test, device=, workers=4, single_cls
+YOLOv5 🚀 v6.2-0-gd3ea0df Python-3.12.10 torch-2.5.1+cu124 CUDA:0 (NVIDIA GeForce RTX 3070 Laptop GPU, 8192MiB)
+Fusing layers... 
+YOLOv5m summary: 290 layers, 20861016 parameters, 0 gradients, 47.9 GFLOPs
+test: Scanning 'work/cfg_mask/lab_test.cache' images and labels... 133 found, 0 missing, 0 empty, 0 corrupt: 100%|██████████| 133/133 [00:00<?, ?it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:07<00:00,  1.19s/it]
+                 all        133        698      0.863      0.443      0.531      0.297
+                none        133         25          1          0      0.102     0.0427
+                 bad        133        101      0.749      0.475      0.591      0.285
+                good        133        572      0.841      0.853        0.9      0.562
+Speed: 0.5ms pre-process, 8.4ms inference, 3.8ms NMS per image at shape (32, 3, 640, 640)
+Results saved to work/runs/test/lab_v5m_scratch
+133 labels saved to work/runs/test/lab_v5m_scratch/labels
+[exit code 0, wall time 16 s]

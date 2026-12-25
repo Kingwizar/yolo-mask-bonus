@@ -1,0 +1,16 @@
+$ ./../work/.venv/bin/python work/yolov5/val.py --weights work/runs/train/baseline/weights/best.pt --data work/cfg_mask/data_D_all.yaml --task test --img 640 --save-txt --save-conf --project work/runs
+val: data=work/cfg_mask/data_D_all.yaml, weights=['work/runs/train/baseline/weights/best.pt'], batch_size=32, imgsz=640, conf_thres=0.001, iou_thres=0.6, task=test, device=, workers=8, single_cls=Fals
+YOLOv5 🚀 v6.2-0-gd3ea0df Python-3.12.10 torch-2.5.1+cu124 CUDA:0 (NVIDIA GeForce RTX 3070 Laptop GPU, 8192MiB)
+Fusing layers... 
+Model summary: 213 layers, 7018216 parameters, 0 gradients, 15.8 GFLOPs
+test: Scanning 'work/cfg_mask/D_all' images and labels...36 found, 0 missing, 0 empty, 0 corrupt: 100%|██████████| 36/36 [00:00<00:00, 1418.67it/s]
+test: New cache created: work/cfg_mask/D_all.cache
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 2/2 [00:02<00:00,  1.05it/s]
+                 all         36         86       0.65      0.667      0.697      0.331
+                none         36         19      0.821      0.316      0.533       0.26
+                 bad         36         20      0.549       0.75      0.753      0.369
+                good         36         47      0.581      0.936      0.805      0.362
+Speed: 2.8ms pre-process, 17.2ms inference, 3.6ms NMS per image at shape (32, 3, 640, 640)
+Results saved to work/runs/test/D_zeroshot_all
+36 labels saved to work/runs/test/D_zeroshot_all/labels
+[exit code 0, wall time 10 s]

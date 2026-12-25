@@ -1,0 +1,128 @@
+id,type,image,label,prediction,confidence,face_px_at_640
+0,extra,551.jpg,-,good,0.78,17.0
+1,extra,551.jpg,-,good,0.69,17.8
+2,extra,551.jpg,-,good,0.66,14.0
+3,extra,146.jpg,-,good,0.66,9.5
+4,extra,146.jpg,-,good,0.61,9.5
+5,miss,405.jpg,bad,-,0,21.0
+6,miss,405.jpg,bad,-,0,20.9
+7,miss,322.jpg,bad,-,0,13.6
+8,miss,322.jpg,bad,-,0,13.1
+9,miss,322.jpg,bad,-,0,12.0
+10,miss,322.jpg,bad,-,0,11.1
+11,extra,322.jpg,-,bad,0.6,14.9
+12,extra,322.jpg,-,bad,0.55,23.0
+13,extra,322.jpg,-,good,0.52,20.7
+14,extra,322.jpg,-,bad,0.48,19.6
+15,extra,322.jpg,-,good,0.44,23.9
+16,extra,322.jpg,-,good,0.4,17.4
+17,extra,322.jpg,-,bad,0.37,26.1
+18,extra,322.jpg,-,good,0.37,21.0
+19,extra,322.jpg,-,good,0.37,16.7
+20,extra,322.jpg,-,good,0.33,16.2
+21,extra,322.jpg,-,bad,0.33,20.8
+22,extra,322.jpg,-,good,0.3,19.1
+23,extra,322.jpg,-,bad,0.27,18.3
+24,extra,322.jpg,-,bad,0.27,19.1
+25,miss,410.jpg,bad,-,0,15.3
+26,miss,410.jpg,bad,-,0,15.1
+27,miss,410.jpg,bad,-,0,17.1
+28,extra,410.jpg,-,good,0.37,11.2
+29,extra,410.jpg,-,good,0.26,17.1
+30,miss,649.jpg,good,-,0,14.4
+31,miss,649.jpg,good,-,0,12.8
+32,extra,649.jpg,-,bad,0.46,11.2
+33,extra,649.jpg,-,good,0.43,11.6
+34,wrong class,234.jpg,good,bad,0.58,10.2
+35,miss,234.jpg,good,-,0,7.9
+36,extra,332.jpg,-,none,0.33,184.6
+37,extra,570.jpg,-,good,0.78,18.1
+38,extra,570.jpg,-,good,0.76,41.6
+39,extra,570.jpg,-,good,0.72,21.5
+40,extra,570.jpg,-,good,0.67,40.4
+41,extra,570.jpg,-,good,0.67,39.1
+42,extra,570.jpg,-,good,0.44,35.3
+43,extra,570.jpg,-,good,0.43,20.8
+44,extra,570.jpg,-,good,0.31,22.3
+45,extra,570.jpg,-,good,0.31,18.3
+46,extra,570.jpg,-,good,0.26,17.3
+47,extra,276.jpg,-,bad,0.53,32.2
+48,extra,276.jpg,-,bad,0.28,31.6
+49,wrong class,473.jpg,none,bad,0.78,45.3
+50,miss,473.jpg,good,-,0,28.0
+51,miss,473.jpg,bad,-,0,27.2
+52,extra,473.jpg,-,good,0.71,21.2
+53,extra,167.jpg,-,good,0.26,52.0
+54,extra,657.jpg,-,good,0.4,18.4
+55,extra,657.jpg,-,good,0.32,32.9
+56,extra,657.jpg,-,good,0.27,18.9
+57,extra,175.jpg,-,good,0.85,34.1
+58,extra,273.jpg,-,good,0.44,26.0
+59,wrong class,214.jpg,none,good,0.89,160.3
+60,miss,214.jpg,good,-,0,150.2
+61,extra,214.jpg,-,good,0.6,43.2
+62,wrong class,379.jpg,none,good,0.69,88.4
+63,extra,379.jpg,-,good,0.84,40.4
+64,extra,379.jpg,-,good,0.76,19.6
+65,extra,379.jpg,-,good,0.73,29.1
+66,extra,379.jpg,-,good,0.63,54.7
+67,extra,379.jpg,-,good,0.51,28.5
+68,extra,379.jpg,-,good,0.48,15.0
+69,extra,379.jpg,-,good,0.36,32.9
+70,extra,379.jpg,-,bad,0.31,95.6
+71,extra,379.jpg,-,good,0.28,18.1
+72,wrong class,623.jpg,none,good,0.9,83.7
+73,miss,645.jpg,bad,-,0,52.7
+74,extra,296.jpg,-,good,0.5,12.5
+75,extra,233.jpg,-,good,0.31,30.3
+76,extra,71.jpg,-,good,0.65,35.3
+77,miss,196.jpg,good,-,0,197.3
+78,miss,300.jpg,good,-,0,13.2
+79,miss,300.jpg,good,-,0,15.3
+80,wrong class,387.jpg,good,none,0.29,99.7
+81,extra,387.jpg,-,bad,0.62,101.4
+82,extra,127.jpg,-,good,0.6,32.4
+83,miss,470.jpg,good,-,0,7.2
+84,miss,470.jpg,good,-,0,8.7
+85,extra,470.jpg,-,good,0.58,13.1
+86,extra,470.jpg,-,good,0.38,10.3
+87,extra,470.jpg,-,good,0.37,19.1
+88,extra,470.jpg,-,bad,0.28,11.6
+89,extra,470.jpg,-,good,0.27,11.7
+90,wrong class,618.jpg,none,bad,0.46,98.0
+91,extra,618.jpg,-,good,0.44,88.8
+92,extra,220.jpg,-,none,0.41,185.0
+93,extra,348.jpg,-,bad,0.58,32.3
+94,wrong class,650.jpg,none,good,0.62,17.8
+95,wrong class,284.jpg,none,good,0.91,60.3
+96,miss,284.jpg,bad,-,0,37.9
+97,wrong class,429.jpg,none,good,0.73,34.8
+98,extra,429.jpg,-,bad,0.46,21.7
+99,wrong class,653.jpg,none,good,0.83,24.3
+100,wrong class,574.jpg,good,bad,0.37,13.8
+101,wrong class,574.jpg,none,bad,0.74,30.6
+102,extra,574.jpg,-,good,0.34,31.3
+103,miss,27.jpg,bad,-,0,47.3
+104,extra,27.jpg,-,good,0.74,41.2
+105,extra,27.jpg,-,good,0.26,33.4
+106,miss,616.jpg,good,-,0,30.8
+107,extra,616.jpg,-,good,0.46,33.5
+108,miss,238.jpg,good,-,0,41.7
+109,miss,238.jpg,good,-,0,48.4
+110,miss,238.jpg,bad,-,0,46.9
+111,wrong class,238.jpg,bad,good,0.71,85.1
+112,miss,95.jpg,bad,-,0,39.6
+113,extra,95.jpg,-,bad,0.65,25.9
+114,extra,30.jpg,-,good,0.84,55.7
+115,extra,30.jpg,-,good,0.67,52.5
+116,miss,32.jpg,good,-,0,5.7
+117,wrong class,32.jpg,bad,good,0.32,11.4
+118,miss,32.jpg,bad,-,0,12.5
+119,extra,32.jpg,-,good,0.28,13.3
+120,wrong class,432.jpg,none,good,0.7,114.4
+121,extra,142.jpg,-,good,0.54,34.9
+122,extra,142.jpg,-,good,0.45,16.1
+123,wrong class,228.jpg,none,bad,0.47,61.4
+124,extra,228.jpg,-,good,0.49,61.1
+125,extra,25.jpg,-,good,0.82,92.8
+126,wrong class,114.jpg,bad,good,0.88,105.2

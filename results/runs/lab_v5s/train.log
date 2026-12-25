@@ -1,0 +1,182 @@
+$ work/.venv/bin/python work/yolov5/train.py --img 640 --epochs 30 --batch-size 16 --data work/cfg_mask/data_lab.yaml --weights work/weights/yolov5s.pt --seed 0 --cache --project work/runs/train --nam
+train: weights=work/weights/yolov5s.pt, cfg=, data=work/cfg_mask/data_lab.yaml, hyp=yolov5/data/hyps/hyp.scratch-low.yaml, epochs=30, batch_size=16, imgsz=640, rect=False, resume=False, nosave=False, 
+fatal: ambiguous argument 'HEAD..origin/master': unknown revision or path not in the working tree.
+YOLOv5 🚀 v6.2-0-gd3ea0df Python-3.12.10 torch-2.5.1+cu124 CUDA:0 (NVIDIA GeForce RTX 3070 Laptop GPU, 8192MiB)
+hyperparameters: lr0=0.01, lrf=0.01, momentum=0.937, weight_decay=0.0005, warmup_epochs=3.0, warmup_momentum=0.8, warmup_bias_lr=0.1, box=0.05, cls=0.5, cls_pw=1.0, obj=1.0, obj_pw=1.0, iou_t=0.2, anc
+Weights & Biases: run 'pip install wandb' to automatically track and visualize YOLOv5 🚀 runs in Weights & Biases
+ClearML: run 'pip install clearml' to automatically track, visualize and remotely train YOLOv5 🚀 in ClearML
+TensorBoard: Start with 'tensorboard --logdir work/runs/train', view at http://localhost:6006/
+Overriding model.yaml nc=80 with nc=3
+                 from  n    params  module                                  arguments                     
+  0                -1  1      3520  models.common.Conv                      [3, 32, 6, 2, 2]              
+  1                -1  1     18560  models.common.Conv                      [32, 64, 3, 2]                
+  2                -1  1     18816  models.common.C3                        [64, 64, 1]                   
+  3                -1  1     73984  models.common.Conv                      [64, 128, 3, 2]               
+  4                -1  2    115712  models.common.C3                        [128, 128, 2]                 
+  5                -1  1    295424  models.common.Conv                      [128, 256, 3, 2]              
+  6                -1  3    625152  models.common.C3                        [256, 256, 3]                 
+  7                -1  1   1180672  models.common.Conv                      [256, 512, 3, 2]              
+  8                -1  1   1182720  models.common.C3                        [512, 512, 1]                 
+  9                -1  1    656896  models.common.SPPF                      [512, 512, 5]                 
+ 10                -1  1    131584  models.common.Conv                      [512, 256, 1, 1]              
+ 11                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']          
+ 12           [-1, 6]  1         0  models.common.Concat                    [1]                           
+ 13                -1  1    361984  models.common.C3                        [512, 256, 1, False]          
+ 14                -1  1     33024  models.common.Conv                      [256, 128, 1, 1]              
+ 15                -1  1         0  torch.nn.modules.upsampling.Upsample    [None, 2, 'nearest']          
+ 16           [-1, 4]  1         0  models.common.Concat                    [1]                           
+ 17                -1  1     90880  models.common.C3                        [256, 128, 1, False]          
+ 18                -1  1    147712  models.common.Conv                      [128, 128, 3, 2]              
+ 19          [-1, 14]  1         0  models.common.Concat                    [1]                           
+ 20                -1  1    296448  models.common.C3                        [256, 256, 1, False]          
+ 21                -1  1    590336  models.common.Conv                      [256, 256, 3, 2]              
+ 22          [-1, 10]  1         0  models.common.Concat                    [1]                           
+ 23                -1  1   1182720  models.common.C3                        [512, 512, 1, False]          
+ 24      [17, 20, 23]  1     21576  models.yolo.Detect                      [3, [[10, 13, 16, 30, 33, 23], [30, 61, 62, 45, 59, 119], [116, 90, 156, 198, 373, 326]], [128, 256, 512]]
+Model summary: 270 layers, 7027720 parameters, 7027720 gradients, 16.0 GFLOPs
+Transferred 343/349 items from work/weights/yolov5s.pt
+AMP: checks passed ✅
+optimizer: SGD(lr=0.01) with parameter groups 57 weight(decay=0.0), 60 weight(decay=0.0005), 60 bias
+train: Scanning 'work/cfg_mask/lab_train.cache' images and labels... 529 found, 0 missing, 0 empty, 0 corrupt: 100%|██████████| 529/529 [00:00<?, ?it/s]
+train: Caching images (0.4GB ram): 100%|██████████| 529/529 [00:00<00:00, 572.48it/s]
+val: Scanning 'work/cfg_mask/lab_test.cache' images and labels... 133 found, 0 missing, 0 empty, 0 corrupt: 100%|██████████| 133/133 [00:00<?, ?it/s]
+val: Caching images (0.1GB ram): 100%|██████████| 133/133 [00:00<00:00, 234.44it/s]
+Plotting labels to work/runs/train/lab_v5s/labels.jpg... 
+AutoAnchor: 5.63 anchors/target, 0.999 Best Possible Recall (BPR). Current anchors are a good fit to dataset ✅
+Image sizes 640 train, 640 val
+Using 8 dataloader workers
+Logging results to work/runs/train/lab_v5s
+Starting training for 30 epochs...
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+      0/29     3.57G    0.1096   0.06764   0.03304         8       640: 100%|██████████| 34/34 [00:15<00:00,  4.35it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:04<00:00,  1.33it/s]
+                 all        133        698      0.365     0.0629     0.0248    0.00499
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+      1/29     4.43G   0.08439   0.05769   0.01991         8       640: 100%|██████████| 34/34 [00:06<00:00,  5.13it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:01<00:00,  2.81it/s]
+                 all        133        698      0.749      0.142     0.0794     0.0212
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+      2/29     4.43G    0.0813   0.04847   0.01831         8       640: 100%|██████████| 34/34 [00:05<00:00,  5.92it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:01<00:00,  3.13it/s]
+                 all        133        698      0.727      0.153     0.0686     0.0166
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+      3/29     4.43G   0.07503   0.04665   0.01751         8       640: 100%|██████████| 34/34 [00:05<00:00,  6.40it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.30it/s]
+                 all        133        698      0.861        0.2      0.267     0.0918
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+      4/29     4.43G   0.06486   0.04342   0.01524         4       640: 100%|██████████| 34/34 [00:06<00:00,  5.46it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.20it/s]
+                 all        133        698      0.515      0.409      0.263      0.106
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+      5/29     4.43G   0.05834   0.04286   0.01348         3       640: 100%|██████████| 34/34 [00:06<00:00,  5.87it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.28it/s]
+                 all        133        698      0.665      0.496      0.465      0.182
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+      6/29     4.43G   0.05302   0.04291   0.01194         2       640: 100%|██████████| 34/34 [00:06<00:00,  5.58it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.46it/s]
+                 all        133        698      0.779       0.44      0.484      0.146
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+      7/29     4.43G   0.05036   0.03966   0.01157         4       640: 100%|██████████| 34/34 [00:06<00:00,  5.78it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.09it/s]
+                 all        133        698      0.737        0.5      0.498       0.24
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+      8/29     4.43G   0.04653   0.03967  0.009493         9       640: 100%|██████████| 34/34 [00:06<00:00,  5.73it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.29it/s]
+                 all        133        698      0.808      0.479      0.536      0.258
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+      9/29     4.43G   0.04445   0.03971  0.008524         5       640: 100%|██████████| 34/34 [00:06<00:00,  5.29it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.86it/s]
+                 all        133        698        0.9      0.525      0.593      0.277
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     10/29     4.43G   0.04206    0.0388   0.00864         5       640: 100%|██████████| 34/34 [00:06<00:00,  5.61it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.35it/s]
+                 all        133        698       0.89      0.528      0.606      0.304
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     11/29     4.43G   0.03933   0.03634  0.008419         5       640: 100%|██████████| 34/34 [00:06<00:00,  5.91it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.14it/s]
+                 all        133        698      0.868      0.544      0.612      0.346
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     12/29     4.43G   0.03859   0.03531  0.007822         5       640: 100%|██████████| 34/34 [00:06<00:00,  5.20it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.66it/s]
+                 all        133        698      0.887      0.551      0.605      0.351
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     13/29     4.43G   0.03716   0.03711  0.007495         6       640: 100%|██████████| 34/34 [00:05<00:00,  6.51it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:01<00:00,  3.12it/s]
+                 all        133        698      0.931       0.57      0.632      0.333
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     14/29     4.43G   0.03646    0.0346   0.00709         4       640: 100%|██████████| 34/34 [00:05<00:00,  6.10it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:01<00:00,  3.58it/s]
+                 all        133        698      0.917      0.564      0.632      0.369
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     15/29     4.43G    0.0338   0.03397  0.007264         9       640: 100%|██████████| 34/34 [00:05<00:00,  6.57it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:01<00:00,  2.74it/s]
+                 all        133        698      0.927      0.565      0.649      0.394
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     16/29     4.43G   0.03412   0.03678  0.006887        16       640: 100%|██████████| 34/34 [00:05<00:00,  6.43it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:01<00:00,  3.49it/s]
+                 all        133        698       0.89      0.583      0.642        0.4
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     17/29     4.43G   0.03277   0.03405  0.006904         9       640: 100%|██████████| 34/34 [00:05<00:00,  6.08it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.88it/s]
+                 all        133        698      0.906      0.585      0.671      0.399
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     18/29     4.43G   0.03203   0.03442  0.006388         4       640: 100%|██████████| 34/34 [00:05<00:00,  6.43it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:01<00:00,  3.00it/s]
+                 all        133        698      0.913      0.602      0.657      0.381
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     19/29     4.43G   0.03112   0.03591  0.006476        13       640: 100%|██████████| 34/34 [00:05<00:00,  6.46it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:01<00:00,  3.34it/s]
+                 all        133        698      0.914      0.605      0.644      0.398
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     20/29     4.43G   0.03029   0.03431  0.006439        15       640: 100%|██████████| 34/34 [00:05<00:00,  6.14it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:01<00:00,  3.27it/s]
+                 all        133        698      0.914      0.599      0.649      0.402
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     21/29     4.43G    0.0292   0.03455  0.006853         4       640: 100%|██████████| 34/34 [00:05<00:00,  6.32it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:01<00:00,  3.03it/s]
+                 all        133        698      0.904        0.6      0.669      0.429
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     22/29     4.43G   0.02857   0.03152  0.005273         3       640: 100%|██████████| 34/34 [00:05<00:00,  6.76it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.50it/s]
+                 all        133        698      0.925      0.575      0.651      0.406
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     23/29     4.43G     0.028   0.03291  0.005271         8       640: 100%|██████████| 34/34 [00:06<00:00,  6.44it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:01<00:00,  3.05it/s]
+                 all        133        698      0.919      0.596      0.655      0.419
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     24/29     4.43G   0.02678   0.03091  0.005327         1       640: 100%|██████████| 34/34 [00:06<00:00,  5.89it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.40it/s]
+                 all        133        698      0.924        0.6      0.656      0.426
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     25/29     4.43G   0.02681   0.03267  0.005628         3       640: 100%|██████████| 34/34 [00:06<00:00,  5.53it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.66it/s]
+                 all        133        698      0.616      0.686      0.678      0.444
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     26/29     4.43G   0.02651   0.03365  0.005086        15       640: 100%|██████████| 34/34 [00:06<00:00,  6.09it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.39it/s]
+                 all        133        698      0.654      0.639       0.67      0.442
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     27/29     4.43G   0.02602   0.03233  0.005383         5       640: 100%|██████████| 34/34 [00:06<00:00,  5.40it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.73it/s]
+                 all        133        698      0.575      0.688      0.673      0.431
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     28/29     4.43G   0.02486   0.03153  0.004962         8       640: 100%|██████████| 34/34 [00:06<00:00,  5.81it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.88it/s]
+                 all        133        698      0.595      0.708      0.678      0.452
+     Epoch   gpu_mem       box       obj       cls    labels  img_size
+     29/29     4.43G   0.02527   0.03318  0.005346        16       640: 100%|██████████| 34/34 [00:06<00:00,  5.43it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:02<00:00,  2.22it/s]
+                 all        133        698      0.672      0.642      0.672      0.449
+30 epochs completed in 0.077 hours.
+Optimizer stripped from work/runs/train/lab_v5s/weights/last.pt, 14.4MB
+Optimizer stripped from work/runs/train/lab_v5s/weights/best.pt, 14.4MB
+Validating work/runs/train/lab_v5s/weights/best.pt...
+Fusing layers... 
+Model summary: 213 layers, 7018216 parameters, 0 gradients, 15.8 GFLOPs
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 5/5 [00:04<00:00,  1.37it/s]
+                 all        133        698       0.58      0.694      0.678      0.452
+                none        133         25      0.308       0.16      0.174      0.123
+                 bad        133        101      0.653      0.941       0.89       0.54
+                good        133        572       0.78      0.983      0.972      0.693
+Results saved to work/runs/train/lab_v5s
+[exit code 0, wall time 313 s]

@@ -1,0 +1,14 @@
+$ work/.venv/bin/python -c from ultralytics import YOLO; YOLO(r'work/runs/train/yolov8s/weights/best.pt').val(data=r'work/cfg_mask/data_split.yaml', split='test', imgsz=640, save_txt=True, save_conf=T
+Ultralytics 8.4.250 🚀 Python-3.12.10 torch-2.5.1+cu124 CUDA:0 (NVIDIA GeForce RTX 3070 Laptop GPU, 8192MiB)
+Model summary (fused): 72 layers, 11,126,745 parameters, 0 gradients
+val: Fast image access ✅ (ping: 0.1±0.0 ms, read: 152.0±47.0 MB/s, size: 282.4 KB)
+val: Scanning work/yolo... 100 images, 0 backgrounds, 0 corrupt: 100% ━━━━━━━━━━━━ 100/100 489.7it/s 0.2s
+val: New cache created: work/yolo.cache
+                 Class     Images  Instances      Box(P          R      mAP50  mAP50-95): 100% ━━━━━━━━━━━━ 7/7 2.0it/s 3.5s
+                   all        100        546       0.93      0.851      0.904      0.654
+                  none         12         12      0.988       0.75       0.81      0.657
+                   bad         36        123      0.882      0.851      0.934      0.585
+                  good         95        411       0.92      0.951      0.968      0.721
+Speed: 0.9ms preprocess, 11.0ms inference, 0.0ms loss, 6.4ms postprocess per image
+Results saved to work/runs/test/yolov8s
+[exit code 0, wall time 15 s]

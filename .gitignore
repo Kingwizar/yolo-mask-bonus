@@ -1,0 +1,8 @@
+web_photos/
+my_photos/
+*.pt
+*.cache
+__pycache__/
+.ipynb_checkpoints/
+.venv/
+private/

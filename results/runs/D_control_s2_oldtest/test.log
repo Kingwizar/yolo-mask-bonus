@@ -1,0 +1,15 @@
+$ ./../work/.venv/bin/python work/yolov5/val.py --weights work/runs/train/D_control_s2/weights/best.pt --data work/cfg_mask/data_split.yaml --task test --img 640 --save-txt --save-conf --project work/
+val: data=work/cfg_mask/data_split.yaml, weights=['work/runs/train/D_control_s2/weights/best.pt'], batch_size=32, imgsz=640, conf_thres=0.001, iou_thres=0.6, task=test, device=, workers=8, single_cls=
+YOLOv5 🚀 v6.2-0-gd3ea0df Python-3.12.10 torch-2.5.1+cu124 CUDA:0 (NVIDIA GeForce RTX 3070 Laptop GPU, 8192MiB)
+Fusing layers... 
+Model summary: 213 layers, 7018216 parameters, 0 gradients, 15.8 GFLOPs
+test: Scanning 'work/cfg_mask/test.cache' images and labels... 100 found, 0 missing, 0 empty, 0 corrupt: 100%|██████████| 100/100 [00:00<?, ?it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 4/4 [00:08<00:00,  1.46s/it]
+                 all        100        546      0.642      0.698      0.678      0.435
+                none        100         12       0.32       0.25      0.165      0.101
+                 bad        100        123      0.767      0.886      0.906      0.521
+                good        100        411       0.84      0.959      0.963      0.685
+Speed: 0.5ms pre-process, 19.8ms inference, 12.2ms NMS per image at shape (32, 3, 640, 640)
+Results saved to work/runs/test/D_control_s2_oldtest
+100 labels saved to work/runs/test/D_control_s2_oldtest/labels
+[exit code 0, wall time 19 s]

@@ -1,0 +1,15 @@
+$ ./../work/.venv/bin/python work/yolov5/val.py --weights work/runs/train/epochs100/weights/best.pt --data work/cfg_mask/data_clean.yaml --task test --img 640 --workers 4 --save-txt --save-conf --proj
+val: data=work/cfg_mask/data_clean.yaml, weights=['work/runs/train/epochs100/weights/best.pt'], batch_size=32, imgsz=640, conf_thres=0.001, iou_thres=0.6, task=test, device=, workers=4, single_cls=Fal
+YOLOv5 🚀 v6.2-0-gd3ea0df Python-3.12.10 torch-2.5.1+cu124 CUDA:0 (NVIDIA GeForce RTX 3070 Laptop GPU, 8192MiB)
+Fusing layers... 
+Model summary: 213 layers, 7018216 parameters, 0 gradients, 15.8 GFLOPs
+test: Scanning 'work/cfg_mask/test_clean.cache' images and labels... 88 found, 0 missing, 0 empty, 0 corrupt: 100%|██████████| 88/88 [00:00<?, ?it/s]
+               Class     Images     Labels          P          R     mAP@.5 mAP@.5:.95: 100%|██████████| 3/3 [00:05<00:00,  1.45s/it]
+                 all         88        456      0.826      0.777       0.77      0.524
+                none         88          7       0.65      0.571      0.445      0.332
+                 bad         88        113      0.902      0.811      0.893      0.534
+                good         88        336      0.925      0.948      0.973      0.705
+Speed: 0.7ms pre-process, 7.2ms inference, 6.7ms NMS per image at shape (32, 3, 640, 640)
+Results saved to work/runs/test/epochs100_clean
+88 labels saved to work/runs/test/epochs100_clean/labels
+[exit code 0, wall time 21 s]
